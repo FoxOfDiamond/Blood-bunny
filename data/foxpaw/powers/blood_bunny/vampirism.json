@@ -1,0 +1,362 @@
+{
+    "name": "Vampirism",
+    "description": "You can only gain hunger by drinking blood or eating bloody food. Being at high hunger gives you various buffs, being low on hunger will severely weaken you.",
+    "type": "origins:multiple",
+    "no_food": {
+        "type": "origins:modify_food",
+        "saturation_modifier": {
+            "operation": "set_total",
+            "amount": 0
+        },
+        "food_modifier": {
+            "operation": "set_total",
+            "amount": 0
+        },
+        "item_condition": {
+            "type": "origins:ingredient",
+            "ingredient":{
+                "tag": "foxpaw:bloody"
+            },
+            "inverted": true
+        }
+    },
+    "bloody_food": {
+        "type": "origins:modify_food",
+        "saturation_modifier": {
+            "operation": "multiply_total_multiplicative",
+            "amount": -0.3
+        },
+        "food_modifier": {
+            "operation": "multiply_total_multiplicative",
+            "amount": -0.3
+        },
+        "item_condition": {
+            "type": "origins:ingredient",
+            "ingredient":{
+                "tag": "foxpaw:bloody"
+            }
+        },
+        "entity_action": {
+            "type": "origins:change_resource",
+            "resource": "*:blood_bunny/blood_gland_blood",
+            "change": 5,
+            "operation": "add"
+        }
+    },
+    "buff": {
+        "type": "origins:stacking_status_effect",
+        "condition": {
+            "type": "origins:food_level",
+            "compare_to": 16,
+            "comparison": ">="
+        },
+        "effects": [{
+                "id": "strength",
+                "amplifier": 1
+            },
+            {
+                "id": "regeneration",
+                "amplifier": 1
+            },
+            {
+                "id": "health_boost",
+                "amplifier": 0
+            },
+            {
+                "id": "resistance",
+                "amplifier": 1
+            },
+            {
+                "id": "speed",
+                "amplifier": 0
+            }
+        ],
+        "duration_per_stack": 20,
+        "min_stacks": 0,
+        "max_stacks": 5,
+        "tick_rate": 10
+    },
+    "thirst": {
+        "type": "origins:entity_glow",
+        "condition": {
+            "type": "origins:food_level",
+            "compare_to": 16,
+            "comparison": "<"
+        },
+        "bientity_condition": {
+            "type": "origins:distance",
+            "compare_to": 160,
+            "comparison": "<"
+        },
+        "blue": 0,
+        "green": 0,
+        "red": 1,
+        "entity_condition": {
+            "type": "origins:and",
+            "conditions": [{
+                    "type": "origins:in_tag",
+                    "tag": "undead",
+                    "inverted": true
+                },
+                {
+                    "type": "origins:living"
+                },
+                {
+                    "type": "origins:entity_type",
+                    "entity_type": "minecraft:armor_stand",
+                    "inverted": true
+                }
+            ]
+        }
+    },
+    "starving": {
+        "type": "origins:stacking_status_effect",
+        "condition": {
+            "type": "origins:food_level",
+            "compare_to": 10,
+            "comparison": "<"
+        },
+        "effects": [{
+                "id": "slowness",
+                "amplifier": 2
+            },
+            {
+                "id": "blindness",
+                "amplifier": 0
+            }
+        ],
+        "duration_per_stack": 20,
+        "min_stacks": 0,
+        "max_stacks": 5,
+        "tick_rate": 10
+    },
+    "weakened": {
+        "type": "origins:stacking_status_effect",
+        "condition": {
+            "type": "origins:food_level",
+            "compare_to": 6,
+            "comparison": "<"
+        },
+        "effects": [{
+            "id": "weakness",
+            "amplifier": 1
+        }],
+        "duration_per_stack": 20,
+        "min_stacks": 0,
+        "max_stacks": 5,
+        "tick_rate": 10
+    },
+    "dying": {
+        "type": "origins:stacking_status_effect",
+        "condition": {
+            "type": "origins:food_level",
+            "compare_to": 2,
+            "comparison": "<"
+        },
+        "effects": [{
+            "id": "wither",
+            "amplifier": 1
+        }],
+        "duration_per_stack": 20,
+        "min_stacks": 0,
+        "max_stacks": 10,
+        "tick_rate": 10
+    },
+    "shader_10": {
+        "type": "origins:shader",
+        "toggleable": false,
+        "shader": "foxpaw:shaders/post/vampirism_5.json",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                "type": "origins:food_level",
+                "compare_to": 18,
+                "comparison": ">="
+            }]
+        }
+    },
+    "shader_9": {
+        "type": "origins:shader",
+        "toggleable": false,
+        "shader": "foxpaw:shaders/post/vampirism_9.json",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                    "type": "origins:food_level",
+                    "compare_to": 16,
+                    "comparison": ">="
+                },
+                {
+                    "type": "origins:food_level",
+                    "compare_to": 18,
+                    "comparison": "<"
+                }
+            ]
+        }
+    },
+    "shader_8": {
+        "type": "origins:shader",
+        "toggleable": false,
+        "shader": "foxpaw:shaders/post/vampirism_8.json",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                    "type": "origins:food_level",
+                    "compare_to": 14,
+                    "comparison": ">="
+                },
+                {
+                    "type": "origins:food_level",
+                    "compare_to": 16,
+                    "comparison": "<"
+                }
+            ]
+        }
+    },
+    "shader_7": {
+        "type": "origins:shader",
+        "toggleable": false,
+        "shader": "foxpaw:shaders/post/vampirism_7.json",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                    "type": "origins:food_level",
+                    "compare_to": 12,
+                    "comparison": ">="
+                },
+                {
+                    "type": "origins:food_level",
+                    "compare_to": 14,
+                    "comparison": "<"
+                }
+            ]
+        }
+    },
+    "shader_6": {
+        "type": "origins:shader",
+        "toggleable": false,
+        "shader": "foxpaw:shaders/post/vampirism_6.json",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                    "type": "origins:food_level",
+                    "compare_to": 10,
+                    "comparison": ">="
+                },
+                {
+                    "type": "origins:food_level",
+                    "compare_to": 12,
+                    "comparison": "<"
+                }
+            ]
+        }
+    },
+    "shader_5": {
+        "type": "origins:shader",
+        "toggleable": false,
+        "shader": "foxpaw:shaders/post/vampirism_5.json",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                    "type": "origins:food_level",
+                    "compare_to": 8,
+                    "comparison": ">="
+                },
+                {
+                    "type": "origins:food_level",
+                    "compare_to": 10,
+                    "comparison": "<"
+                }
+            ]
+        }
+    },
+    "shader_4": {
+        "type": "origins:shader",
+        "toggleable": false,
+        "shader": "foxpaw:shaders/post/vampirism_4.json",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                    "type": "origins:food_level",
+                    "compare_to": 6,
+                    "comparison": ">="
+                },
+                {
+                    "type": "origins:food_level",
+                    "compare_to": 8,
+                    "comparison": "<"
+                }
+            ]
+        }
+    },
+    "shader_3": {
+        "type": "origins:shader",
+        "toggleable": false,
+        "shader": "foxpaw:shaders/post/vampirism_3.json",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                    "type": "origins:food_level",
+                    "compare_to": 4,
+                    "comparison": ">="
+                },
+                {
+                    "type": "origins:food_level",
+                    "compare_to": 6,
+                    "comparison": "<"
+                }
+            ]
+        }
+    },
+    "shader_2": {
+        "type": "origins:shader",
+        "toggleable": false,
+        "shader": "foxpaw:shaders/post/vampirism_2.json",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                    "type": "origins:food_level",
+                    "compare_to": 2,
+                    "comparison": ">="
+                },
+                {
+                    "type": "origins:food_level",
+                    "compare_to": 4,
+                    "comparison": "<"
+                }
+            ]
+        }
+    },
+    "shader_1": {
+        "type": "origins:shader",
+        "toggleable": false,
+        "shader": "foxpaw:shaders/post/vampirism_1.json",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                    "type": "origins:food_level",
+                    "compare_to": 1,
+                    "comparison": ">="
+                },
+                {
+                    "type": "origins:food_level",
+                    "compare_to": 2,
+                    "comparison": "<"
+                }
+            ]
+        }
+    },
+    "shader_0": {
+        "type": "origins:shader",
+        "toggleable": false,
+        "shader": "foxpaw:shaders/post/vampirism_0.json",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                "type": "origins:food_level",
+                "compare_to": 1,
+                "comparison": "<"
+            }]
+        }
+    }
+}

@@ -1,0 +1,52 @@
+{
+    "name":"Undead",
+    "description":"You're undead. You burn under sunlight, take double fire damage, but mobs are neutral towards you.",
+    "type": "origins:multiple",
+    "undead":{
+        "type":"origins:modify_type_tag",
+        "tag":"minecraft:undead"
+    },
+    "hostile":{
+        "type":"origins:modify_type_tag",
+        "tag":"foxpaw:hostile"
+    },
+    "fire":{
+        "type":"origins:modify_damage_taken",
+        "damage_condition":{
+            "type":"origins:in_tag",
+            "tag":"minecraft:is_fire"
+        },
+        "modifier":{
+            "operation":"multiply_total_multiplicative",
+            "amount":1
+        }
+    },
+    "callback": {
+        "type": "origins:action_on_callback",
+        "entity_action_added": {
+            "type": "origins:execute_command",
+            "command": "team join hostile"
+        }
+    },
+    "burn":{
+        "type": "origins:action_over_time",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [
+                {
+                    "type": "origins:power_active",
+                    "power": "*:blood_bunny/cloak_toggle",
+                    "inverted": true
+                },
+                {
+                    "type": "origins:exposed_to_sun"
+                }
+            ]
+        },
+        "interval": 5,
+        "entity_action": {
+            "type": "origins:set_on_fire",
+            "duration": 5
+        }
+    }
+}

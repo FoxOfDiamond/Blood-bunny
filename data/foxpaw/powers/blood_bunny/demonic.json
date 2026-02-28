@@ -1,0 +1,31 @@
+{
+    "name": "Demonic",
+    "description": "You take double damage from piercing crossbows, and is weak to wooden stakes and holy water.",
+    "type": "origins:multiple",
+    "bow": {
+        "type": "origins:modify_damage_taken",
+        "damage_condition": {
+            "type": "origins:projectile",
+            "projectile_condition": {
+                "type": "origins:or",
+                "conditions": [{
+                        "type": "origins:nbt",
+                        "nbt": "{PierceLevel:1}"
+                    },
+                    {
+                        "type": "origins:nbt",
+                        "nbt": "{PierceLevel:2}"
+                    },
+                    {
+                        "type": "origins:nbt",
+                        "nbt": "{PierceLevel:3}"
+                    }
+                ]
+            }
+        },
+        "modifier":{
+            "operation":"multiply_total_multiplicative",
+            "amount":1
+        }
+    }
+}

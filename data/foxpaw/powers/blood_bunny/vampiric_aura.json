@@ -1,0 +1,29 @@
+{
+    "name":"Vampiric aura",
+    "description":"You're too fancy to wear armor.",
+    "type": "origins:restrict_armor",
+    "chest": {
+        "type": "origins:ingredient",
+        "ingredient":{
+            "tag": "foxpaw:armor"
+        }
+    },
+    "feet": {
+        "type": "origins:ingredient",
+        "ingredient":{
+            "tag": "foxpaw:armor"
+        }
+    },
+    "legs": {
+        "type": "origins:ingredient",
+        "ingredient":{
+            "tag": "foxpaw:armor"
+        }
+    },
+    "head": {
+        "type": "origins:ingredient",
+        "ingredient":{
+            "tag": "foxpaw:armor"
+        }
+    }
+}

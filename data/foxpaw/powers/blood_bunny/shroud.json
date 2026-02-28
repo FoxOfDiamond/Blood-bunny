@@ -1,0 +1,31 @@
+{
+    "name": "Shroud",
+    "description": "Summon a dense smoke cloud that heavily debuffs entities inside and highlight them.",
+    "type": "origins:active_self",
+    "key": "key.origins.quaternary_active",
+    "condition": {
+        "type": "origins:resource",
+        "resource": "*:blood_bunny/blood_gland_blood",
+        "compare_to": 70,
+        "comparison": ">"
+    },
+    "entity_action": {
+        "type": "origins:and",
+        "actions": [{
+                "type": "origins:change_resource",
+                "resource": "*:blood_bunny/blood_gland_blood",
+                "change": -70,
+                "operation": "add"
+            },
+            {
+                "type": "origins:execute_command",
+                "command": "/function foxpaw:blood_bunny/shroud/summon"
+            }
+        ]
+    },
+    "cooldown": 40,
+    "hud_render": {
+        "sprite_location": "origins:textures/gui/community/huang/resource_bar_01.png",
+        "bar_index": 15
+    }
+}

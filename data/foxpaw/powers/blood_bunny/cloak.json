@@ -1,0 +1,109 @@
+{
+    "name":"Cloak",
+    "description":"Turn into an intangible smoke cloud at the cost of passive blood drain.",
+    "type": "origins:multiple",
+    "toggle":{
+        "type": "origins:toggle",
+        "active_by_default": false,
+        "retain_state": false,
+        "condition": {
+                "type": "origins:resource",
+                "resource": "*:blood_bunny/blood_gland_blood",
+                "compare_to": 20,
+                "comparison": ">"
+        },
+        "key": "key.origins.ternary_active"
+    },
+    "prevent_block":{
+        "type": "origins:prevent_block_selection",
+        "condition": {
+            "type": "origins:power_active",
+            "power": "*:*_toggle"
+        }
+    },
+    "prevent_entity_collision":{
+        "type": "origins:prevent_entity_collision",
+        "condition": {
+            "type": "origins:power_active",
+            "power": "*:*_toggle"
+        }
+    },
+    "prevent_entity_use":{
+        "type": "origins:prevent_entity_use",
+        "condition": {
+            "type": "origins:power_active",
+            "power": "*:*_toggle"
+        }
+    },
+    "invincible":{
+        "type": "origins:invulnerability",
+        "condition": {
+            "type": "origins:power_active",
+            "power": "*:*_toggle"
+        },
+        "damage_condition": {
+            "type": "origins:type",
+            "damage_type":"minecraft:generic_kill",
+            "inverted": true
+        }
+    },
+    "damage_dealt":{
+        "type": "origins:modify_damage_dealt",
+        "condition": {
+            "type": "origins:power_active",
+            "power": "*:*_toggle"
+        },
+        "modifier":{
+            "operation":"set_total",
+            "amount":0
+        }
+    },
+    "flight":{
+        "type": "origins:creative_flight",
+        "condition": {
+            "type": "origins:power_active",
+            "power": "*:*_toggle"
+        }
+    },
+    "invisible":{
+        "type": "origins:invisibility",
+        "condition": {
+            "type": "origins:power_active",
+            "power": "*:*_toggle"
+        },
+        "render_armor": false,
+        "render_outline": false
+    },
+    "drain":{
+        "type": "origins:action_over_time",
+        "condition": {
+            "type": "origins:power_active",
+            "power": "*:*_toggle"
+        },
+        "interval": 15,
+        "entity_action": {
+            "type": "origins:change_resource",
+            "resource": "*:blood_bunny/blood_gland_blood",
+            "change": -5,
+            "operation": "add"
+        }
+    },
+    "smoke":{
+        "type": "origins:particle",
+        "condition": {
+            "type": "origins:power_active",
+            "power": "*:*_toggle"
+        },
+        "particle":"minecraft:large_smoke",
+        "spread": {
+            "x": 2.5,
+            "y": 0.6,
+            "z": 2.5
+        },
+        "speed": 0.02,
+        "visible_in_first_person": false,
+        "visible_while_invisible": true,
+        "count": 50,
+        "frequency": 2
+    }
+}

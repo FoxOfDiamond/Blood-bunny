@@ -1,0 +1,118 @@
+{
+    "name": "Blood gland",
+    "description": "You can store up to 200 points of blood. Hitting mobs gives you blood, which can be used on abilities or to regenerate hunger.",
+    "type": "origins:multiple",
+    "blood": {
+        "type": "origins:resource",
+        "min": 0,
+        "max": 200,
+        "start_value": 100,
+        "hud_render": {
+            "sprite_location": "origins:textures/gui/community/spiderkolo/resource_bar_01.png",
+            "bar_index": 5
+        }
+    },
+    "suck": {
+        "type": "origins:action_on_hit",
+        "bientity_action": {
+            "type": "origins:if_else",
+            "condition": {
+                "type": "origins:target_condition",
+                "condition": {
+                    "type": "origins:in_tag",
+                    "tag": "foxpaw:humanoid"
+                }
+            },
+            "if_action": {
+                "type": "origins:actor_action",
+                "action": {
+                    "type": "origins:delay",
+                    "ticks": 1,
+                    "action": {
+                        "type": "origins:execute_command",
+                        "command": "function foxpaw:blood_bunny/blood_gland/blood_convert {scale:0.6}"
+                    }
+                }
+            },
+            "else_action": {
+                "type": "origins:actor_action",
+                "action": {
+                    "type": "origins:delay",
+                    "ticks": 1,
+                    "action": {
+                        "type": "origins:execute_command",
+                        "command": "function foxpaw:blood_bunny/blood_gland/blood_convert {scale:0.2}"
+                    }
+                }
+            }
+        },
+        "bientity_condition": {
+            "type": "origins:target_condition",
+            "condition": {
+                "type": "origins:in_tag",
+                "tag": "undead",
+                "inverted": true
+            }
+        },
+        "condition": {
+            "type": "origins:resource",
+            "resource": "*:blood_bunny/survival_instinct_drain",
+            "compare_to": 0,
+            "comparison": "=="
+        }
+    },
+    "callback": {
+        "type": "origins:action_on_callback",
+        "entity_action_respawned": {
+            "type": "origins:change_resource",
+            "change": 100,
+            "operation": "set",
+            "resource": "*:*_blood"
+        }
+    },
+    "convert": {
+        "type": "origins:active_self",
+        "key": {
+            "key": "key.origins.primary_active",
+            "continuous": true
+        },
+        "cooldown": 3,
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                "type": "origins:resource",
+                "resource": "*:*_blood",
+                "compare_to": 5,
+                "comparison": ">"
+            }]
+        },
+        "entity_action": {
+            "type": "origins:and",
+            "actions": [{
+                    "type": "origins:change_resource",
+                    "change": -5,
+                    "operation": "add",
+                    "resource": "*:*_blood"
+                },
+                {
+                    "type": "origins:if_else",
+                    "condition": {
+                        "type": "origins:food_level",
+                        "compare_to": 20,
+                        "comparison": "=="
+                    },
+                    "if_action": {
+                        "type": "origins:feed",
+                        "nutrition": 0,
+                        "saturation": 3
+                    },
+                    "else_action": {
+                        "type": "origins:feed",
+                        "nutrition": 1,
+                        "saturation": 1.5
+                    }
+                }
+            ]
+        }
+    }
+}

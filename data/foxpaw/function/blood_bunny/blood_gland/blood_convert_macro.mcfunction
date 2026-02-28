@@ -1,0 +1,1 @@
+$resource change @s foxpaw:blood_bunny/blood_gland_blood $(blood_gain)

@@ -1,0 +1,55 @@
+{
+    "type": "origins:multiple",
+    "glow":{
+        "type": "origins:self_glow",
+        "red": 0,
+        "green": 0,
+        "blue": 0,
+        "entity_condition": {
+            "type": "origins:origin",
+            "origin": "*:blood_bunny"
+        }
+    },
+    "remove":{
+        "type": "origins:action_over_time",
+        "interval": 40,
+        "entity_action": {
+            "type": "origins:if_else",
+            "condition": {
+                "type": "origins:command",
+                "command": "execute unless entity @e[type=armor_stand,tag=blood_bunny_shroud, distance = ..7] run return 1",
+                "compare_to": 1,
+                "comparison": "=="
+            },
+            "if_action": {
+            "type": "origins:remove_power",
+            "power": "*:*"
+        }
+        }
+    },
+    "stack":{
+        "type": "origins:stacking_status_effect",
+        "effects": [
+            {
+                "id":"slowness",
+                "amplifier": 1
+            },
+            {
+                "id":"wither",
+                "amplifier": 0
+            },
+            {
+                "id":"weakness",
+                "amplifier": 1
+            },
+            {
+                "id":"blindness",
+                "amplifier": 1
+            }
+        ],
+        "duration_per_stack": 10,
+        "min_stacks": 0,
+        "max_stacks": 20,
+        "tick_rate": 5
+    }
+}

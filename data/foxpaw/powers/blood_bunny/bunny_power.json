@@ -1,0 +1,209 @@
+{
+    "name": "Bunnykin",
+    "description": "You can triple jump, see in the dark, and move faster.",
+    "type": "origins:multiple",
+    "attribute": {
+        "type": "origins:action_on_callback",
+        "entity_action_added": {
+            "type": "origins:execute_command",
+            "command": "/function foxpaw:blood_bunny/bunny_power/attributes_gain"
+        },
+        "entity_action_removed": {
+            "type": "origins:execute_command",
+            "command": "/function foxpaw:blood_bunny/bunny_power/attributes_lost"
+        }
+    },
+    "vision": {
+        "type": "origins:night_vision",
+        "strength": 0.8
+    },
+    "hop": {
+        "type": "origins:active_self",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                    "type": "origins:resource",
+                    "resource": "*:*_jumps",
+                    "compare_to": 0,
+                    "comparison": ">"
+                },
+                {
+                    "type": "origins:on_block",
+                    "inverted": true
+                },
+                {
+                    "type": "origins:power_active",
+                    "power": "*:blood_bunny/cloak_toggle",
+                    "inverted": true
+                }
+            ]
+        },
+        "entity_action": {
+            "type": "origins:and",
+            "actions": [{
+                    "type": "origins:if_else",
+                    "condition": {
+                        "type": "origins:sprinting"
+                    },
+                    "if_action": {
+                        "type": "origins:exhaust",
+                        "amount": 0.2
+                    },
+                    "else_action": {
+                        "type": "origins:exhaust",
+                        "amount": 0.05
+                    }
+                },
+                {
+                    "type": "origins:if_else",
+                    "condition": {
+                        "type": "origins:moving",
+                        "horizontally": true,
+                        "vertically": false
+                    },
+                    "if_action": {
+                        "type": "origins:if_else_list",
+                        "actions": [{
+                                "condition": {
+                                    "type": "origins:sprinting"
+                                },
+                                "action": {
+                                    "type": "origins:add_velocity",
+                                    "space": "local_horizontal_normalized",
+                                    "y": 0.5,
+                                    "z": 0.3,
+                                    "set": true,
+                                    "server": false,
+                                    "client": true
+                                }
+                            },
+                            {
+                                "condition": {
+                                    "type": "origins:sneaking"
+                                },
+                                "action": {
+
+                                    "type": "origins:add_velocity",
+                                    "space": "local_horizontal_normalized",
+                                    "y": 0.5,
+                                    "z": 0.11,
+                                    "set": true,
+                                    "server": false,
+                                    "client": true
+                                }
+                            },
+                            {
+                                "condition": {
+                                    "type": "origins:constant",
+                                    "value": true
+                                },
+                                "action": {
+                                    "type": "origins:add_velocity",
+                                    "space": "local_horizontal_normalized",
+                                    "y": 0.5,
+                                    "z": 0.2,
+                                    "set": true,
+                                    "server": false,
+                                    "client": true
+                                }
+                            }
+                        ]
+                    },
+                    "else_action": {
+                        "type": "origins:add_velocity",
+                        "space": "world",
+                        "y": 0.5,
+                        "set": true,
+                        "server": false,
+                        "client": true
+                    }
+                },
+                {
+                    "type": "origins:change_resource",
+                    "change": -1,
+                    "operation": "add",
+                    "resource": "*:*_jumps"
+                },
+                {
+                    "type": "origins:spawn_particles",
+                    "particle": "minecraft:end_rod",
+                    "offset_y": 0.3,
+                    "spread": {
+                        "x": 0.35,
+                        "z": 0.35
+                    },
+                    "count": 100
+                },
+                {
+                    "type": "origins:play_sound",
+                    "sound": "minecraft:entity.wind_charge.wind_burst",
+                    "volume": 0.5,
+                    "category": "players"
+                }
+            ]
+        },
+        "key": "key.jump"
+    },
+    "jumps": {
+        "type": "origins:resource",
+        "min": 0,
+        "max": 3,
+        "start_value": 0
+    },
+    "land": {
+        "type": "origins:action_on_land",
+        "entity_action": {
+            "type": "origins:and",
+            "actions": [{
+                    "type": "origins:change_resource",
+                    "resource": "*:*_jumps",
+                    "change": 0,
+                    "operation": "set"
+                },
+                {
+                    "type": "origins:if_else",
+                    "condition": {
+                        "type": "origins:food_level",
+                        "compare_to": 6,
+                        "comparison": ">"
+                    },
+                    "if_action": {
+                        "type": "origins:change_resource",
+                        "resource": "*:*_jumps",
+                        "change": 1,
+                        "operation": "add"
+                    }
+                },
+                {
+                    "type": "origins:if_else",
+                    "condition": {
+                        "type": "origins:resource",
+                        "resource": "*:blood_bunny/blood_gland_blood",
+                        "compare_to": 100,
+                        "comparison": ">"
+                    },
+                    "if_action": {
+                        "type": "origins:change_resource",
+                        "resource": "*:*_jumps",
+                        "change": 1,
+                        "operation": "add"
+                    }
+                },
+                {
+                    "type": "origins:if_else",
+                    "condition": {
+                        "type": "origins:food_level",
+                        "compare_to": 16,
+                        "comparison": ">"
+                    },
+                    "if_action": {
+                        "type": "origins:change_resource",
+                        "resource": "*:*_jumps",
+                        "change": 1,
+                        "operation": "add"
+                    }
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,118 @@
+{
+    "name": "Survival instinct",
+    "description": "Taking lethal damage drains all your blood and gives you emergency healing and resistance. Disabled when under 50 blood. Certain vampire-killing weapons will bypass this.",
+    "type": "origins:multiple",
+    "prevent_death": {
+        "type": "origins:prevent_death",
+        "condition": {
+            "type": "origins:and",
+            "conditions": [{
+                    "type": "origins:resource",
+                    "resource": "*:blood_bunny/blood_gland_blood",
+                    "compare_to": 50,
+                    "comparison": ">"
+                },
+                {
+                    "type": "origins:resource",
+                    "resource": "*:*_cooldown",
+                    "compare_to": 0,
+                    "comparison": "=="
+                }
+            ]
+        },
+        "damage_condition": {
+            "type": "origins:type",
+            "damage_type": "minecraft:generic_kill",
+            "inverted": true
+        },
+        "entity_action": {
+            "type": "origins:and",
+            "actions": [{
+                    "type": "origins:change_resource",
+                    "resource": "*:blood_bunny/blood_gland_blood",
+                    "change": -50,
+                    "operation": "add"
+                },
+                {
+                    "type": "origins:change_resource",
+                    "resource": "*:*_drain",
+                    "change": 1,
+                    "operation": "set"
+                },
+                {
+                    "type": "origins:trigger_cooldown",
+                    "power": "*:*_cooldown"
+                },
+                {
+                    "type": "origins:apply_effect",
+                    "effect": {
+                        "id": "resistance",
+                        "amplifier": 9,
+                        "duration": 100
+                    }
+                }
+            ]
+        }
+    },
+    "cooldown": {
+        "type": "origins:cooldown",
+        "cooldown": 600,
+        "hud_render": {
+            "sprite_location": "origins:textures/gui/community/huang/resource_bar_01.png",
+            "bar_index": 4
+        }
+    },
+    "drain": {
+        "type": "origins:resource",
+        "min": 0,
+        "max": 1
+    },
+    "drain_tick": {
+        "type": "origins:action_over_time",
+        "interval": 5,
+        "condition": {
+            "type": "origins:resource",
+            "resource": "*:*_drain",
+            "compare_to": 1,
+            "comparison": "=="
+        },
+        "entity_action": {
+            "type": "origins:if_else",
+            "condition": {
+                "type": "origins:and",
+                "conditions": [{
+                        "type": "origins:resource",
+                        "resource": "*:blood_bunny/blood_gland_blood",
+                        "compare_to": 5,
+                        "comparison": ">"
+                    },
+                    {
+                        "type": "origins:relative_health",
+                        "compare_to": 1,
+                        "comparison": "<"
+                    }
+                ]
+            },
+            "if_action": {
+                "type": "origins:and",
+                "actions": [{
+                        "type": "origins:heal",
+                        "amount": 1
+                    },
+                    {
+                        "type": "origins:change_resource",
+                        "resource": "*:blood_bunny/blood_gland_blood",
+                        "change": -5,
+                        "operation": "add"
+                    }
+                ]
+            },
+            "else_action": {
+                "type": "origins:change_resource",
+                "resource": "*:*_drain",
+                "change": 0,
+                "operation": "set"
+            }
+        }
+    }
+}

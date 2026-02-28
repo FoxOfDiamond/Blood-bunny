@@ -1,0 +1,25 @@
+{
+    "name":"Soft feet",
+    "description":"You don't take fall damage, can walk on powdered snow and don't trigger sculk sensors while moving around.",
+    "type": "origins:multiple",
+    "snow":{
+        "type": "moborigins:walk_on_powder_snow"
+    },
+    "event":{
+        "type": "origins:prevent_game_event",
+        "events": [
+            "minecraft:swim",
+            "minecraft:step",
+            "minecraft:splash",
+            "minecraft:teleport",
+            "minecraft:hit_ground"
+        ]
+    },
+    "fall":{
+        "type": "origins:invulnerability",
+        "damage_condition": {
+            "type": "origins:in_tag",
+            "tag": "is_fall"
+        }
+    }
+}

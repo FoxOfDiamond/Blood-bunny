@@ -1,0 +1,29 @@
+{
+    "powers": [
+        "foxpaw:blood_bunny/subobjects/hostile_team"
+    ],
+    "entity_types": [
+        "minecraft:zombie",
+        "minecraft:skeleton",
+        "minecraft:zombified_piglin",
+        "minecraft:zombie_villager",
+        "minecraft:creeper",
+        "minecraft:spider",
+        "minecraft:cave_spider",
+        "minecraft:vex",
+        "minecraft:evoker",
+        "minecraft:pillager",
+        "minecraft:vindicator",
+        "minecraft:bogged",
+        "minecraft:stray",
+        "minecraft:breeze",
+        "minecraft:blaze",
+        "minecraft:wither_skeleton",
+        "minecraft:witch",
+        "silverfish",
+        "endermite",
+        "enderman",
+        "shulker",
+        "wither"
+    ]
+}
