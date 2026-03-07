@@ -1,0 +1,1 @@
+$power grant @e[tag=blood_bunny_shroud] foxpaw:blood_bunny/subobjects/shroud$(blank)

@@ -1,6 +1,6 @@
 {
     "name": "Blood gland",
-    "description": "You can store up to 200 points of blood. Hitting mobs gives you blood, which can be used on abilities or to regenerate hunger.",
+    "description": "You can store up to 200 points of blood. Hitting mobs gives you blood, which can be used on abilities or to regenerate hunger. You can sneak while hitting to not deal any knockback.",
     "type": "origins:multiple",
     "blood": {
         "type": "origins:resource",
@@ -10,6 +10,23 @@
         "hud_render": {
             "sprite_location": "origins:textures/gui/community/spiderkolo/resource_bar_01.png",
             "bar_index": 5
+        }
+    },
+    "knockback": {
+        "type": "origins:action_on_hit",
+        "bientity_action": {
+            "type": "origins:target_action",
+            "action": {
+                "type": "origins:add_velocity",
+                "set": true,
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "space": "world"
+            }
+        },
+        "condition": {
+            "type": "origins:sneaking"
         }
     },
     "suck": {
@@ -41,7 +58,7 @@
                     "ticks": 1,
                     "action": {
                         "type": "origins:execute_command",
-                        "command": "function foxpaw:blood_bunny/blood_gland/blood_convert {scale:0.2}"
+                        "command": "function foxpaw:blood_bunny/blood_gland/blood_convert {scale:0.4}"
                     }
                 }
             }
@@ -70,6 +87,40 @@
             "resource": "*:*_blood"
         }
     },
+    "thirst": {
+        "type": "origins:entity_glow",
+        "condition": {
+            "type": "origins:resource",
+            "compare_to": 100,
+            "comparison": "<",
+            "resource": "*:*_blood"
+        },
+        "bientity_condition": {
+            "type": "origins:distance",
+            "compare_to": 160,
+            "comparison": "<"
+        },
+        "blue": 0,
+        "green": 0,
+        "red": 1,
+        "entity_condition": {
+            "type": "origins:and",
+            "conditions": [{
+                    "type": "origins:in_tag",
+                    "tag": "undead",
+                    "inverted": true
+                },
+                {
+                    "type": "origins:living"
+                },
+                {
+                    "type": "origins:entity_type",
+                    "entity_type": "minecraft:armor_stand",
+                    "inverted": true
+                }
+            ]
+        }
+    },
     "convert": {
         "type": "origins:active_self",
         "key": {
@@ -80,11 +131,26 @@
         "condition": {
             "type": "origins:and",
             "conditions": [{
-                "type": "origins:resource",
-                "resource": "*:*_blood",
-                "compare_to": 5,
-                "comparison": ">"
-            }]
+                    "type": "origins:resource",
+                    "resource": "*:*_blood",
+                    "compare_to": 5,
+                    "comparison": ">"
+                },
+                {
+                    "type": "origins:or",
+                    "conditions": [{
+                            "type": "origins:food_level",
+                            "compare_to": 20,
+                            "comparison": "<"
+                        },
+                        {
+                            "type": "origins:relative_health",
+                            "compare_to": 1,
+                            "comparison": "<"
+                        }
+                    ]
+                }
+            ]
         },
         "entity_action": {
             "type": "origins:and",
@@ -102,9 +168,17 @@
                         "comparison": "=="
                     },
                     "if_action": {
-                        "type": "origins:feed",
-                        "nutrition": 0,
-                        "saturation": 3
+                        "type": "origins:and",
+                        "actions": [{
+                                "type": "origins:feed",
+                                "nutrition": 0,
+                                "saturation": 1.5
+                            },
+                            {
+                                "type": "origins:heal",
+                                "amount": 0.25
+                            }
+                        ]
                     },
                     "else_action": {
                         "type": "origins:feed",

@@ -1,12 +1,12 @@
 {
 	"powers": [
 		"*:blood_bunny/bunny_power",
+		"*:blood_bunny/vampirism",
+		"*:blood_bunny/vampiric_aura",
+		"*:blood_bunny/undead",
+		"*:blood_bunny/survival_instinct",
 		"*:blood_bunny/demonic",
 		"*:blood_bunny/soft_feet",
-		"*:blood_bunny/survival_instinct",
-		"*:blood_bunny/undead",
-		"*:blood_bunny/vampiric_aura",
-		"*:blood_bunny/vampirism",
 		"*:blood_bunny/shroud",
 		"*:blood_bunny/blood_dash",
 		"*:blood_bunny/blood_gland",
@@ -18,5 +18,5 @@
 	"order": 1,
 	"impact": 3,
     "name":"Blood bunny",
-	"description":"Vampire bnnuy"
+	"description":"A vampire and harengon walks into a bar..."
 }

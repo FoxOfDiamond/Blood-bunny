@@ -1,41 +1,41 @@
 {
-    "name":"Cloak",
-    "description":"Turn into an intangible smoke cloud at the cost of passive blood drain.",
+    "name": "Cloak",
+    "description": "Turn into an intangible smoke cloud at the cost of passive blood drain. Flying through entities will blind and choke them.",
     "type": "origins:multiple",
-    "toggle":{
+    "toggle": {
         "type": "origins:toggle",
         "active_by_default": false,
         "retain_state": false,
         "condition": {
-                "type": "origins:resource",
-                "resource": "*:blood_bunny/blood_gland_blood",
-                "compare_to": 20,
-                "comparison": ">"
+            "type": "origins:resource",
+            "resource": "*:blood_bunny/blood_gland_blood",
+            "compare_to": 20,
+            "comparison": ">"
         },
         "key": "key.origins.ternary_active"
     },
-    "prevent_block":{
+    "prevent_block": {
         "type": "origins:prevent_block_selection",
         "condition": {
             "type": "origins:power_active",
             "power": "*:*_toggle"
         }
     },
-    "prevent_entity_collision":{
+    "prevent_entity_collision": {
         "type": "origins:prevent_entity_collision",
         "condition": {
             "type": "origins:power_active",
             "power": "*:*_toggle"
         }
     },
-    "prevent_entity_use":{
+    "prevent_entity_use": {
         "type": "origins:prevent_entity_use",
         "condition": {
             "type": "origins:power_active",
             "power": "*:*_toggle"
         }
     },
-    "invincible":{
+    "invincible": {
         "type": "origins:invulnerability",
         "condition": {
             "type": "origins:power_active",
@@ -43,29 +43,29 @@
         },
         "damage_condition": {
             "type": "origins:type",
-            "damage_type":"minecraft:generic_kill",
+            "damage_type": "minecraft:generic_kill",
             "inverted": true
         }
     },
-    "damage_dealt":{
+    "damage_dealt": {
         "type": "origins:modify_damage_dealt",
         "condition": {
             "type": "origins:power_active",
             "power": "*:*_toggle"
         },
-        "modifier":{
-            "operation":"set_total",
-            "amount":0
+        "modifier": {
+            "operation": "set_total",
+            "amount": 0
         }
     },
-    "flight":{
+    "flight": {
         "type": "origins:creative_flight",
         "condition": {
             "type": "origins:power_active",
             "power": "*:*_toggle"
         }
     },
-    "invisible":{
+    "invisible": {
         "type": "origins:invisibility",
         "condition": {
             "type": "origins:power_active",
@@ -74,27 +74,71 @@
         "render_armor": false,
         "render_outline": false
     },
-    "drain":{
+    "drain": {
         "type": "origins:action_over_time",
         "condition": {
             "type": "origins:power_active",
             "power": "*:*_toggle"
         },
-        "interval": 15,
+        "interval": 5,
         "entity_action": {
-            "type": "origins:change_resource",
-            "resource": "*:blood_bunny/blood_gland_blood",
-            "change": -5,
-            "operation": "add"
+            "type": "origins:and",
+            "actions": [{
+                    "type": "origins:change_resource",
+                    "resource": "*:blood_bunny/blood_gland_blood",
+                    "change": -2,
+                    "operation": "add"
+                },
+                {
+                    "type": "origins:area_of_effect",
+                    "bientity_action": {
+                        "type": "origins:target_action",
+                        "action": {
+                            "type": "origins:apply_effect",
+                            "effects": [{
+                                    "id": "slowness",
+                                    "amplifier": 0,
+                                    "duration": 40
+                                },
+                                {
+                                    "id": "wither",
+                                    "amplifier": 0,
+                                    "duration": 40
+                                },
+                                {
+                                    "id": "weakness",
+                                    "amplifier": 0,
+                                    "duration": 40
+                                },
+                                {
+                                    "id": "blindness",
+                                    "amplifier": 1,
+                                    "duration": 40
+                                }
+                            ]
+                        }
+                    },
+                    "radius": 3,
+                    "shape": "cube",
+                    "bientity_condition": {
+                        "type": "origins:target_condition",
+                        "condition": {
+                            "type": "origins:in_tag",
+                            "tag": "undead",
+                            "inverted": true
+                        }
+                    }
+                }
+            ]
         }
     },
-    "smoke":{
+    "smoke": {
         "type": "origins:particle",
         "condition": {
             "type": "origins:power_active",
             "power": "*:*_toggle"
         },
-        "particle":"minecraft:large_smoke",
+        "particle": "minecraft:large_smoke",
         "spread": {
             "x": 2.5,
             "y": 0.6,
