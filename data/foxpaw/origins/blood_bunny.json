@@ -1,16 +1,16 @@
 {
 	"powers": [
-		"*:blood_bunny/bunny_power",
-		"*:blood_bunny/vampirism",
-		"*:blood_bunny/vampiric_aura",
-		"*:blood_bunny/undead",
-		"*:blood_bunny/survival_instinct",
-		"*:blood_bunny/demonic",
-		"*:blood_bunny/soft_feet",
-		"*:blood_bunny/shroud",
-		"*:blood_bunny/blood_dash",
-		"*:blood_bunny/blood_gland",
-		"*:blood_bunny/cloak"
+		"foxpaw:blood_bunny/bunny_power",
+		"foxpaw:blood_bunny/vampirism",
+		"foxpaw:blood_bunny/vampiric_aura",
+		"foxpaw:blood_bunny/undead",
+		"foxpaw:blood_bunny/survival_instinct",
+		"foxpaw:blood_bunny/demonic",
+		"foxpaw:blood_bunny/soft_feet",
+		"foxpaw:blood_bunny/shroud",
+		"foxpaw:blood_bunny/blood_dash",
+		"foxpaw:blood_bunny/blood_gland",
+		"foxpaw:blood_bunny/cloak"
 	],
 	"icon": {
 		"id": "redstone"
